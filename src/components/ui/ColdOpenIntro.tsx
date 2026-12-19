@@ -112,9 +112,9 @@ function generateRandomEdgePos(
 
 const INTRO_WORDS = ["WELCOME TO", "SARANYA'S PORTFOLIO"];
 const PALETTE: RGB[] = [
-  { r: 45, g: 212, b: 191 },
-  { r: 16, g: 185, b: 129 },
-  { r: 255, g: 255, b: 255 },
+  { r: 56, g: 189, b: 248 },
+  { r: 59, g: 130, b: 246 },
+  { r: 147, g: 197, b: 253 },
 ];
 
 export function ColdOpenIntro() {
@@ -282,7 +282,7 @@ export function ColdOpenIntro() {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      ctx.fillStyle = "rgba(3, 0, 20, 0.16)";
+      ctx.fillStyle = "rgba(7, 20, 38, 0.18)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       const particles = particlesRef.current;
@@ -338,14 +338,14 @@ export function ColdOpenIntro() {
       role="button"
       tabIndex={0}
       aria-label="Skip intro"
-      className={`fixed inset-0 z-[100] cursor-pointer bg-[#030014] transition-opacity duration-500 ease-out ${
+      className={`fixed inset-0 z-[100] cursor-pointer bg-[#071426] transition-opacity duration-500 ease-out ${
         phase === "fading" ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
     >
       <div ref={containerRef} className="relative h-full w-full">
         {reducedMotion ? (
           <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-            <p className="text-xs font-black uppercase tracking-[0.35em] text-emerald-400">
+            <p className="text-xs font-black uppercase tracking-[0.35em] text-[#38BDF8]">
               WELCOME TO
             </p>
             <h2 className="mt-3 text-3xl font-black uppercase tracking-tight text-white sm:text-5xl">
@@ -359,12 +359,12 @@ export function ColdOpenIntro() {
 
       {/* Responsive subtle subtitle + skip cue */}
       <div className="pointer-events-none absolute inset-x-0 bottom-14 flex flex-col items-center gap-1.5 px-4 text-center">
-        <span className="text-[10px] font-black uppercase tracking-[0.32em] text-emerald-400/80">
+        <span className="text-[10px] font-black uppercase tracking-[0.32em] text-[#93C5FD]/85">
           Aspiring Java Software Engineer · Computer Science and Engineering
         </span>
       </div>
 
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-black uppercase tracking-[0.3em] text-blue-300/60">
         Click anywhere to skip
       </div>
     </div>

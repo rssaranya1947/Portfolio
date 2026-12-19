@@ -46,9 +46,9 @@ export function ReferenceAvailabilityAndCerts() {
     <>
       {/* SECTION 6: AVAILABILITY CALENDAR */}
       <section id="availability" className="py-9 sm:py-20">
-        <div className="mx-auto max-w-7xl rounded-[2rem] border border-black/10 bg-white/80 p-4 text-neutral-900 backdrop-blur-xl dark:border-white/5 dark:bg-[#161616]/60 dark:text-white sm:rounded-[2.5rem] sm:p-10">
+        <div className="mx-auto max-w-7xl rounded-[2rem] border border-blue-200 bg-white/85 p-4 text-slate-900 shadow-[0_10px_45px_rgba(37,99,235,0.08)] backdrop-blur-xl dark:border-[#38BDF8]/15 dark:bg-[#0B1F3A]/60 dark:text-white sm:rounded-[2.5rem] sm:p-10">
           <div className="mb-8">
-            <p className="text-[10px] font-black uppercase tracking-[0.5em] text-neutral-500 dark:text-gray-400">
+            <p className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-500 dark:text-[#93C5FD]/70">
               SCHEDULE
             </p>
             <h2 className="mt-4 text-4xl font-black">Availability</h2>
@@ -58,21 +58,21 @@ export function ReferenceAvailabilityAndCerts() {
             <div className="mb-6 flex items-center justify-between">
               <div>
                 <h3 className="text-2xl font-black">Any questions about a project or role?</h3>
-                <p className="text-sm text-neutral-500 dark:text-gray-400">
+                <p className="text-sm text-slate-500 dark:text-blue-100/75">
                   Feel free to reach out — pick an open day for an intro call or internship chat.
                 </p>
               </div>
               <div className="hidden items-center gap-2 text-[11px] font-bold uppercase tracking-wider sm:flex">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                <span className="text-neutral-500 dark:text-gray-400">Open for meetings</span>
+                <span className="h-2.5 w-2.5 rounded-full bg-[#38BDF8]" />
+                <span className="text-slate-500 dark:text-[#93C5FD]/80">Open for meetings</span>
               </div>
             </div>
 
-            <div className="relative rounded-[1.75rem] border border-black/10 bg-neutral-50/90 p-6 dark:border-white/10 dark:bg-black/20 sm:p-8">
+            <div className="relative rounded-[1.75rem] border border-blue-200 bg-blue-50/70 p-6 dark:border-[#38BDF8]/15 dark:bg-[#071426]/65 sm:p-8">
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex items-baseline gap-3">
                   <h4 className="text-lg font-black">{month.name}</h4>
-                  <span className="text-xs font-bold text-neutral-500 dark:text-gray-400">
+                  <span className="text-xs font-bold text-slate-500 dark:text-[#93C5FD]/70">
                     30 min call
                   </span>
                 </div>
@@ -83,7 +83,7 @@ export function ReferenceAvailabilityAndCerts() {
                     onClick={() =>
                       setMonthIdx((prev) => (prev - 1 + MONTHS.length) % MONTHS.length)
                     }
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-neutral-600 hover:bg-black/5 dark:border-white/10 dark:text-gray-300 dark:hover:bg-white/5 sm:h-8 sm:w-8"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-blue-200 text-slate-600 hover:bg-blue-100 dark:border-[#38BDF8]/20 dark:text-[#93C5FD] dark:hover:bg-[#3B82F6]/20 sm:h-8 sm:w-8"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                   </button>
@@ -91,7 +91,7 @@ export function ReferenceAvailabilityAndCerts() {
                     type="button"
                     aria-label="Next month"
                     onClick={() => setMonthIdx((prev) => (prev + 1) % MONTHS.length)}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/10 text-neutral-600 hover:bg-black/5 dark:border-white/10 dark:text-gray-300 dark:hover:bg-white/5 sm:h-8 sm:w-8"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-blue-200 text-slate-600 hover:bg-blue-100 dark:border-[#38BDF8]/20 dark:text-[#93C5FD] dark:hover:bg-[#3B82F6]/20 sm:h-8 sm:w-8"
                   >
                     <ChevronRight className="h-3.5 w-3.5" />
                   </button>
@@ -102,7 +102,7 @@ export function ReferenceAvailabilityAndCerts() {
                 {WEEKDAYS.map((day) => (
                   <div
                     key={day}
-                    className="text-center text-[10px] font-black uppercase tracking-wider text-neutral-500 dark:text-gray-400"
+                    className="text-center text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-[#93C5FD]/70"
                   >
                     {day}
                   </div>
@@ -124,8 +124,8 @@ export function ReferenceAvailabilityAndCerts() {
                         title={isOpen ? "Open for meetings" : undefined}
                         className={
                           isOpen
-                            ? "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-emerald-500 text-sm font-bold text-white shadow-[0_0_16px_rgba(16,185,129,0.35)] transition-all hover:bg-emerald-600 sm:h-11 sm:w-11"
-                            : "flex h-9 w-9 cursor-default items-center justify-center rounded-full text-sm font-bold text-neutral-400 dark:text-gray-500 sm:h-11 sm:w-11"
+                            ? "flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#2563EB] text-sm font-bold text-white shadow-[0_0_18px_rgba(59,130,246,0.45)] transition-all hover:bg-[#3B82F6] sm:h-11 sm:w-11"
+                            : "flex h-9 w-9 cursor-default items-center justify-center rounded-full text-sm font-bold text-slate-400 dark:text-[#93C5FD]/35 sm:h-11 sm:w-11"
                         }
                       >
                         {day}
@@ -140,7 +140,7 @@ export function ReferenceAvailabilityAndCerts() {
                 onClick={() => openBooking(month.openDays[0])}
                 aria-label="Request the next open slot"
                 title={`Request ${month.name} Day ${month.openDays[0]}`}
-                className="absolute -bottom-5 -right-5 flex h-12 w-12 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 transition-transform hover:scale-105 hover:bg-emerald-600"
+                className="absolute -bottom-5 -right-5 flex h-12 w-12 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-lg shadow-blue-500/35 transition-transform hover:scale-105 hover:bg-[#3B82F6]"
               >
                 <ArrowUpRight className="h-5 w-5" />
               </button>
@@ -151,9 +151,9 @@ export function ReferenceAvailabilityAndCerts() {
 
       {/* SECTION 7: CERTIFICATES */}
       <section id="certificates" className="py-9 sm:py-20">
-        <div className="mx-auto max-w-7xl rounded-[2rem] border border-black/10 bg-white/80 p-4 text-neutral-900 backdrop-blur-xl dark:border-white/5 dark:bg-[#161616]/60 dark:text-white sm:rounded-[2.5rem] sm:p-10">
+        <div className="mx-auto max-w-7xl rounded-[2rem] border border-blue-200 bg-white/85 p-4 text-slate-900 shadow-[0_10px_45px_rgba(37,99,235,0.08)] backdrop-blur-xl dark:border-[#38BDF8]/15 dark:bg-[#0B1F3A]/60 dark:text-white sm:rounded-[2.5rem] sm:p-10">
           <div className="mb-7 text-center sm:mb-12">
-            <p className="text-[10px] font-black uppercase tracking-[0.5em] text-neutral-500 dark:text-gray-400">
+            <p className="text-[10px] font-black uppercase tracking-[0.5em] text-slate-500 dark:text-[#93C5FD]/70">
               RECOGNITION &amp; CREDENTIALS
             </p>
             <h2 className="mt-3 text-[2.6rem] font-black leading-[0.95] sm:mt-4 sm:text-4xl md:text-5xl">
@@ -161,7 +161,7 @@ export function ReferenceAvailabilityAndCerts() {
             </h2>
           </div>
 
-          <p className="mx-auto mb-10 max-w-3xl text-center text-neutral-600 dark:text-gray-300">
+          <p className="mx-auto mb-10 max-w-3xl text-center text-slate-600 dark:text-blue-100/80">
             Certifications, active learning, and competition achievements from{" "}
             {SARANYA_PROFILE.fullName}&apos;s resume.
           </p>
@@ -170,26 +170,26 @@ export function ReferenceAvailabilityAndCerts() {
             {CERTIFICATES_LIST.map((cert) => (
               <div
                 key={cert.id}
-                className="overflow-hidden rounded-2xl border border-black/10 bg-neutral-50/90 text-neutral-900 shadow-[0_20px_60px_rgba(0,0,0,0.08)] backdrop-blur-xl dark:border-white/10 dark:bg-[#111111]/60 dark:text-white dark:shadow-[0_20px_60px_rgba(0,0,0,0.25)] sm:rounded-[2rem]"
+                className="overflow-hidden rounded-2xl border border-blue-200 bg-blue-50/75 text-slate-900 shadow-[0_20px_60px_rgba(37,99,235,0.08)] backdrop-blur-xl dark:border-[#38BDF8]/15 dark:bg-[#071426]/70 dark:text-white dark:shadow-[0_20px_60px_rgba(7,20,38,0.45)] sm:rounded-[2rem]"
               >
-                <div className="flex h-28 w-full flex-col items-center justify-center bg-gradient-to-br from-neutral-900 via-[#06070d] to-neutral-800 p-3 text-center sm:h-64 sm:p-6">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 sm:h-16 sm:w-16">
+                <div className="flex h-28 w-full flex-col items-center justify-center bg-gradient-to-br from-[#0B1F3A] via-[#071426] to-[#0E2748] p-3 text-center sm:h-64 sm:p-6">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#38BDF8]/35 bg-[#3B82F6]/15 text-[#38BDF8] sm:h-16 sm:w-16">
                     <Award className="h-6 w-6 sm:h-8 sm:w-8" />
                   </div>
-                  <span className="mt-3 hidden rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[9px] font-black uppercase tracking-widest text-gray-300 sm:inline-block">
+                  <span className="mt-3 hidden rounded-full border border-[#38BDF8]/25 bg-[#2563EB]/20 px-3 py-1 text-[9px] font-black uppercase tracking-widest text-[#93C5FD] sm:inline-block">
                     {cert.status}
                   </span>
                 </div>
 
                 <div className="p-3 sm:p-5">
                   <p className="text-xs font-semibold leading-snug sm:text-sm">{cert.title}</p>
-                  <p className="mt-2 hidden text-xs text-neutral-500 dark:text-gray-400 sm:block">
+                  <p className="mt-2 hidden text-xs text-slate-500 dark:text-[#93C5FD]/75 sm:block">
                     {cert.issuer}
                   </p>
                   <button
                     type="button"
                     onClick={() => setActiveCert(cert)}
-                    className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.15em] text-emerald-600 hover:text-emerald-500 dark:text-emerald-400 dark:hover:text-emerald-300 sm:mt-4 sm:gap-2 sm:text-xs sm:tracking-[0.2em]"
+                    className="mt-2 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-[0.15em] text-[#2563EB] hover:text-[#3B82F6] dark:text-[#38BDF8] dark:hover:text-[#93C5FD] sm:mt-4 sm:gap-2 sm:text-xs sm:tracking-[0.2em]"
                   >
                     <span>View</span>
                     <ArrowUpRight className="h-3 w-3" />
@@ -209,7 +209,7 @@ export function ReferenceAvailabilityAndCerts() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setBookingDay(null)}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#071426]/80 p-4 backdrop-blur-md"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -218,11 +218,11 @@ export function ReferenceAvailabilityAndCerts() {
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-label="Request Call Slot"
-              className="w-full max-w-md rounded-[2rem] border border-white/15 bg-[#111111] p-6 text-white shadow-2xl sm:p-8"
+              className="w-full max-w-md rounded-[2rem] border border-[#38BDF8]/25 bg-[#0B1F3A] p-6 text-white shadow-2xl sm:p-8"
             >
               <div className="flex items-start justify-between">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-400">
+                  <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#38BDF8]">
                     Schedule Request
                   </p>
                   <h3 className="mt-1 text-xl font-black">
@@ -232,7 +232,7 @@ export function ReferenceAvailabilityAndCerts() {
                 <button
                   type="button"
                   onClick={() => setBookingDay(null)}
-                  className="rounded-full bg-white/10 p-2 text-gray-300 hover:text-white"
+                  className="rounded-full bg-white/10 p-2 text-[#93C5FD] hover:text-white"
                   aria-label="Close modal"
                 >
                   <X className="h-4 w-4" />
@@ -241,14 +241,14 @@ export function ReferenceAvailabilityAndCerts() {
 
               {bookingSent ? (
                 <div className="mt-6 space-y-4 text-center">
-                  <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-400" />
-                  <p className="text-sm text-gray-200">
+                  <CheckCircle2 className="mx-auto h-10 w-10 text-[#38BDF8]" />
+                  <p className="text-sm text-blue-100">
                     Request prepared for {SARANYA_PROFILE.fullName} ({month.name} {bookingDay}).
                   </p>
                   <button
                     type="button"
                     onClick={() => setBookingDay(null)}
-                    className="rounded-xl bg-emerald-500 px-5 py-2.5 text-xs font-black uppercase text-black"
+                    className="rounded-xl bg-[#2563EB] px-5 py-2.5 text-xs font-black uppercase text-white hover:bg-[#3B82F6]"
                   >
                     Done
                   </button>
@@ -267,7 +267,7 @@ export function ReferenceAvailabilityAndCerts() {
                     value={visitorEmail}
                     onChange={(e) => setVisitorEmail(e.target.value)}
                     placeholder="Your email address"
-                    className="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-xs text-white placeholder:text-gray-500 focus:border-emerald-400 focus:outline-none"
+                    className="w-full rounded-xl border border-[#38BDF8]/20 bg-[#071426] px-4 py-3 text-xs text-white placeholder:text-[#93C5FD]/50 focus:border-[#38BDF8] focus:outline-none"
                   />
                   <textarea
                     rows={3}
@@ -275,11 +275,11 @@ export function ReferenceAvailabilityAndCerts() {
                     value={visitorNote}
                     onChange={(e) => setVisitorNote(e.target.value)}
                     placeholder="Topic (e.g., Java Internship Interview, Project Collaboration)..."
-                    className="w-full rounded-xl border border-white/15 bg-black/50 px-4 py-3 text-xs text-white placeholder:text-gray-500 focus:border-emerald-400 focus:outline-none"
+                    className="w-full rounded-xl border border-[#38BDF8]/20 bg-[#071426] px-4 py-3 text-xs text-white placeholder:text-[#93C5FD]/50 focus:border-[#38BDF8] focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-emerald-500 py-3 text-xs font-black uppercase tracking-wider text-black transition hover:bg-emerald-400"
+                    className="w-full rounded-xl bg-[#2563EB] py-3 text-xs font-black uppercase tracking-wider text-white transition hover:bg-[#3B82F6]"
                   >
                     Request 30 Min Call
                   </button>
@@ -298,7 +298,7 @@ export function ReferenceAvailabilityAndCerts() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveCert(null)}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#071426]/80 p-4 backdrop-blur-md"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -307,32 +307,32 @@ export function ReferenceAvailabilityAndCerts() {
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-label={activeCert.title}
-              className="w-full max-w-md rounded-[2rem] border border-white/15 bg-[#111111] p-6 text-white shadow-2xl sm:p-8"
+              className="w-full max-w-md rounded-[2rem] border border-[#38BDF8]/25 bg-[#0B1F3A] p-6 text-white shadow-2xl sm:p-8"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-emerald-400">
+                  <span className="rounded-full border border-[#38BDF8]/30 bg-[#2563EB]/20 px-3 py-1 text-[10px] font-black uppercase tracking-wider text-[#93C5FD]">
                     {activeCert.status}
                   </span>
                   <h3 className="mt-3 text-xl font-black">{activeCert.title}</h3>
-                  <p className="mt-1 text-xs text-gray-400">
+                  <p className="mt-1 text-xs text-[#93C5FD]/80">
                     {activeCert.issuer} · {activeCert.detail}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveCert(null)}
-                  className="rounded-full bg-white/10 p-2 text-gray-300 hover:text-white"
+                  className="rounded-full bg-white/10 p-2 text-[#93C5FD] hover:text-white"
                   aria-label="Close modal"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-gray-300">
+              <p className="mt-4 text-sm leading-relaxed text-blue-100/85">
                 {activeCert.description}
               </p>
-              <div className="mt-5 rounded-xl border border-white/10 bg-black/40 p-3 font-mono text-[11px] text-gray-400">
-                File path: {activeCert.credentialPlaceholder}
+              <div className="mt-5 rounded-xl border border-[#38BDF8]/20 bg-[#071426] p-3 font-mono text-[11px] text-[#93C5FD]">
+                {activeCert.credentialPlaceholder}
               </div>
             </motion.div>
           </motion.div>

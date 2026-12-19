@@ -14,28 +14,28 @@ export function CaseStudyView({
   prevProject: ProjectItem;
 }) {
   return (
-    <div className="min-h-screen bg-transparent px-4 py-16 text-neutral-900 dark:text-white sm:px-6">
+    <div className="min-h-screen bg-transparent px-4 py-16 text-slate-900 dark:text-white sm:px-6">
       <article className="mx-auto max-w-4xl">
         <Link
           href="/#projects"
-          className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-neutral-500 transition hover:text-emerald-500 dark:text-gray-400"
+          className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] text-slate-500 transition hover:text-[#2563EB] dark:text-[#93C5FD]/80 dark:hover:text-[#38BDF8]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Back to Portfolio</span>
         </Link>
 
-        <header className="mt-8 rounded-[2.5rem] border border-black/10 bg-white/80 p-8 backdrop-blur-xl dark:border-white/10 dark:bg-[#111111]/70 sm:p-10">
-          <p className="text-[10px] font-black uppercase tracking-[0.35em] text-emerald-500 dark:text-emerald-400">
+        <header className="mt-8 rounded-[2.5rem] border border-blue-200 bg-white/85 p-8 backdrop-blur-xl dark:border-[#38BDF8]/15 dark:bg-[#0B1F3A]/75 sm:p-10">
+          <p className="text-[10px] font-black uppercase tracking-[0.35em] text-[#2563EB] dark:text-[#38BDF8]">
             {`${project.index} — ${project.category}`}
           </p>
           <h1 className="mt-3 text-3xl font-black tracking-tight sm:text-5xl">
             {project.title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-neutral-600 dark:text-gray-300">
+          <p className="mt-4 text-base leading-relaxed text-slate-600 dark:text-blue-100/80">
             {project.summary}
           </p>
 
-          <div className="mt-6 rounded-2xl border border-white/10 bg-[#070908] p-4 font-mono text-xs text-emerald-300">
+          <div className="mt-6 rounded-2xl border border-[#38BDF8]/20 bg-[#071426] p-4 font-mono text-xs text-[#93C5FD]">
             {project.visualCode}
           </div>
 
@@ -43,19 +43,19 @@ export function CaseStudyView({
             {project.techStack.map((tech) => (
               <span
                 key={tech}
-                className="rounded-full border border-black/10 bg-black/5 px-3 py-1 text-[10px] font-bold uppercase text-neutral-700 dark:border-white/10 dark:bg-white/5 dark:text-gray-300"
+                className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[10px] font-bold uppercase text-[#2563EB] dark:border-[#38BDF8]/20 dark:bg-[#071426]/65 dark:text-[#93C5FD]"
               >
                 {tech}
               </span>
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-3 border-t border-black/10 pt-6 dark:border-white/10">
+          <div className="mt-6 flex flex-wrap gap-3 border-t border-blue-200/70 pt-6 dark:border-[#38BDF8]/15">
             <a
               href={SARANYA_PROFILE.socials.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-xs font-black uppercase tracking-wider text-black transition hover:bg-emerald-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#2563EB] px-5 py-2.5 text-xs font-black uppercase tracking-wider text-white transition hover:bg-[#3B82F6]"
             >
               <Github className="h-4 w-4" />
               <span>GitHub Profile</span>
@@ -63,12 +63,12 @@ export function CaseStudyView({
           </div>
         </header>
 
-        <section className="mt-8 rounded-[2.5rem] border border-black/10 bg-white/80 p-8 backdrop-blur-xl dark:border-white/10 dark:bg-[#111111]/70">
+        <section className="mt-8 rounded-[2.5rem] border border-blue-200 bg-white/85 p-8 backdrop-blur-xl dark:border-[#38BDF8]/15 dark:bg-[#0B1F3A]/75">
           <h2 className="text-xl font-black uppercase tracking-wide">Key Highlights</h2>
           <ul className="mt-4 space-y-3">
             {project.highlights.map((h, i) => (
-              <li key={i} className="flex items-start gap-3 text-sm text-neutral-700 dark:text-gray-300">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+              <li key={i} className="flex items-start gap-3 text-sm text-slate-700 dark:text-blue-100/85">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2563EB] dark:text-[#38BDF8]" />
                 <span>{h}</span>
               </li>
             ))}
@@ -78,9 +78,9 @@ export function CaseStudyView({
         <nav className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Link
             href={`/projects/${prevProject.slug}`}
-            className="rounded-[2rem] border border-black/10 bg-white/80 p-6 transition hover:border-emerald-500/40 dark:border-white/10 dark:bg-[#111111]/70"
+            className="rounded-[2rem] border border-blue-200 bg-white/85 p-6 transition hover:border-[#3B82F6]/50 dark:border-[#38BDF8]/15 dark:bg-[#0B1F3A]/75 dark:hover:border-[#38BDF8]/50"
           >
-            <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-neutral-500 dark:text-gray-400">
+            <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-[#93C5FD]/75">
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Previous</span>
             </div>
@@ -89,9 +89,9 @@ export function CaseStudyView({
 
           <Link
             href={`/projects/${nextProject.slug}`}
-            className="rounded-[2rem] border border-black/10 bg-white/80 p-6 text-right transition hover:border-emerald-500/40 dark:border-white/10 dark:bg-[#111111]/70"
+            className="rounded-[2rem] border border-blue-200 bg-white/85 p-6 text-right transition hover:border-[#3B82F6]/50 dark:border-[#38BDF8]/15 dark:bg-[#0B1F3A]/75 dark:hover:border-[#38BDF8]/50"
           >
-            <div className="flex items-center justify-end gap-2 text-[10px] font-black uppercase tracking-widest text-neutral-500 dark:text-gray-400">
+            <div className="flex items-center justify-end gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-[#93C5FD]/75">
               <span>Next</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </div>

@@ -62,7 +62,7 @@ export function ResumeButton({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setShowMissingNotice(false)}
-            className="fixed inset-0 z-[95] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[95] flex items-center justify-center bg-[#071426]/80 p-4 backdrop-blur-md"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.94, y: 12 }}
@@ -71,11 +71,11 @@ export function ResumeButton({
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-label="Resume Upload Instructions"
-              className="w-full max-w-md rounded-[2rem] border border-white/15 bg-[#111111] p-6 text-left text-white shadow-2xl sm:p-8"
+              className="w-full max-w-md rounded-[2rem] border border-[#38BDF8]/25 bg-[#0B1F3A] p-6 text-left text-white shadow-2xl sm:p-8"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-400">
+                  <p className="text-[10px] font-black uppercase tracking-[0.3em] text-[#38BDF8]">
                     Resume PDF
                   </p>
                   <h3 className="mt-2 text-xl font-black">Resume File Not Uploaded Yet</h3>
@@ -93,7 +93,7 @@ export function ResumeButton({
                 To enable direct PDF download without creating a placeholder file, upload your actual
                 resume PDF to:
               </p>
-              <div className="mt-4 rounded-xl border border-white/10 bg-black/50 p-3 font-mono text-xs text-emerald-300">
+              <div className="mt-4 rounded-xl border border-[#38BDF8]/20 bg-[#071426] p-3 font-mono text-xs text-[#93C5FD]">
                 public{SARANYA_PROFILE.resumePath}
               </div>
               <p className="mt-3 text-xs text-gray-400">

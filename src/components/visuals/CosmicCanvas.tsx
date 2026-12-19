@@ -36,12 +36,12 @@ export function CosmicCanvas() {
             sleepTimeScale2: 1.6,
             tubes: {
               count: 16,
-              colors: ["#10b981", "#065f46", "#34d399"],
+              colors: ["#2563EB", "#3B82F6", "#38BDF8"],
               lerp: 0.45,
               noise: 0.05,
               lights: {
                 intensity: 200,
-                colors: ["#10b981", "#34d399", "#6ee7b7", "#065f46"],
+                colors: ["#38BDF8", "#3B82F6", "#93C5FD", "#2563EB"],
               },
             },
           });
@@ -68,7 +68,9 @@ export function CosmicCanvas() {
   return (
     <div
       className={`pointer-events-none fixed inset-0 z-0 transition-colors duration-300 ${
-        theme === "dark" ? "bg-black" : "bg-[#fafafa]"
+        theme === "dark"
+          ? "bg-[radial-gradient(ellipse_at_top,#0B1F3A_0%,#071426_65%,#040D1A_100%)]"
+          : "bg-[radial-gradient(ellipse_at_top,#EFF6FF_0%,#F4F8FF_70%,#E8F1FF_100%)]"
       }`}
       aria-hidden="true"
     >
@@ -115,7 +117,13 @@ function startFallbackSpiral(canvas: HTMLCanvasElement) {
     ctx.lineCap = "round";
     ctx.globalCompositeOperation = "lighter";
 
-    for (const strand of nodes) {
+    const colors = [
+      "rgba(37, 99, 235, 0.42)",
+      "rgba(59, 130, 246, 0.4)",
+      "rgba(56, 189, 248, 0.36)",
+    ];
+
+    nodes.forEach((strand, idx) => {
       const head = strand[0];
       const ang = time * 2 + head.phase;
       head.x += (tx + Math.cos(ang) * 48 - head.x) * 0.14;
@@ -131,10 +139,10 @@ function startFallbackSpiral(canvas: HTMLCanvasElement) {
       for (let i = 1; i < strand.length; i++) {
         ctx.lineTo(strand[i].x, strand[i].y);
       }
-      ctx.strokeStyle = "rgba(16, 185, 129, 0.35)";
+      ctx.strokeStyle = colors[idx % colors.length];
       ctx.lineWidth = 10;
       ctx.stroke();
-    }
+    });
     ctx.restore();
     rafId = requestAnimationFrame(render);
   };

@@ -20,7 +20,7 @@ export function HomeShowcase() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-transparent font-sans text-neutral-900 transition-colors duration-300 selection:bg-emerald-500/30 dark:text-white">
+    <div className="min-h-screen overflow-x-hidden bg-transparent font-sans text-slate-900 transition-colors duration-300 selection:bg-[#3B82F6]/30 dark:text-white">
       <ReferenceNav />
 
       <main className="relative z-10 mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-6 sm:pb-20 md:pt-32">

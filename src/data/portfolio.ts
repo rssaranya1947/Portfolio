@@ -109,7 +109,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     summary:
       "A Java-based e-commerce application featuring separate Buyer and Seller roles, user registration flows, and product-related management functionality built with Object-Oriented Programming.",
     techStack: ["Java", "Object-Oriented Programming", "Collections", "Exception Handling"],
-    accentTint: "from-emerald-500/25 via-emerald-950/30 to-black",
+    accentTint: "from-[#2563EB]/30 via-[#0B1F3A]/85 to-[#071426]",
     visualCode:
       "class SaranyaMart { // Buyer & Seller roles, user registration, product catalog }",
     imagePlaceholderLabel: "SaranyaMart · Java E-commerce",
@@ -131,7 +131,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     summary:
       "An application designed to help users create and customize resumes tailored to specific company job descriptions. Currently in active development.",
     techStack: ["In Progress", "Job Description Customization", "Software Development"],
-    accentTint: "from-teal-500/20 via-neutral-900 to-black",
+    accentTint: "from-[#3B82F6]/25 via-[#0B1F3A]/85 to-[#071426]",
     visualCode:
       "// Status: In Progress — Customizing resumes based on company job descriptions",
     imagePlaceholderLabel: "AI Resume Builder · In Progress",
@@ -152,7 +152,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     summary:
       "An individually developed mini-project built to manage restaurant food orders cleanly through a structured web interface.",
     techStack: ["HTML", "Web Interface", "Order Management"],
-    accentTint: "from-emerald-600/20 via-zinc-900 to-black",
+    accentTint: "from-[#38BDF8]/25 via-[#0B1F3A]/85 to-[#071426]",
     visualCode:
       "<!-- Restaurant Ordering System: Individually developed web mini-project -->",
     imagePlaceholderLabel: "Restaurant Ordering System",
@@ -172,7 +172,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     summary:
       "A prototype project exploring digital scoring for air-rifle target shooting by analyzing camera input with computer vision techniques.",
     techStack: ["Python", "Computer Vision", "Camera Input", "Prototype"],
-    accentTint: "from-cyan-500/20 via-neutral-900 to-black",
+    accentTint: "from-[#38BDF8]/25 via-[#0E2748]/85 to-[#071426]",
     visualCode:
       "# Prototype: Camera-assisted digital scoring using computer vision techniques",
     imagePlaceholderLabel: "Digital Pistol Target System",
@@ -193,7 +193,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     summary:
       "A proposed web-based system designed to track student entry and exit records, organize project details, and manage daily laboratory activities.",
     techStack: ["HTML", "MySQL", "Web-Based Concept"],
-    accentTint: "from-emerald-500/20 via-stone-900 to-black",
+    accentTint: "from-[#2563EB]/25 via-[#0B1F3A]/90 to-[#071426]",
     visualCode:
       "-- Proposed: Manage student entry/exit records, project details & lab activities",
     imagePlaceholderLabel: "Lab Management System",
