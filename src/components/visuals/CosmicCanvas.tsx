@@ -17,9 +17,13 @@ export function CosmicCanvas() {
 
     let instance: TubesCursorInstance | null = null;
     let disposed = false;
+    let initialized = false;
     let fallbackCleanup: (() => void) | null = null;
 
-    const timer = window.setTimeout(() => {
+    const initBackground = () => {
+      if (initialized || disposed || !canvasRef.current) return;
+      initialized = true;
+
       import("threejs-components/build/cursors/tubes1.min.js")
         .then((mod) => {
           if (disposed || !canvasRef.current) return;
@@ -51,11 +55,21 @@ export function CosmicCanvas() {
             fallbackCleanup = startFallbackSpiral(canvasRef.current);
           }
         });
-    }, 100);
+    };
+
+    // Wait until the opening animation starts fading out so WebGL/shader setup never stalls the intro
+    const onIntroFading = () => {
+      initBackground();
+    };
+    window.addEventListener("saranya:intro-fading", onIntroFading);
+
+    // Fallback timer if intro was skipped or already finished before listener mounted
+    const fallbackTimer = window.setTimeout(initBackground, 4200);
 
     return () => {
       disposed = true;
-      window.clearTimeout(timer);
+      window.removeEventListener("saranya:intro-fading", onIntroFading);
+      window.clearTimeout(fallbackTimer);
       if (instance && typeof instance.dispose === "function") {
         instance.dispose();
       }

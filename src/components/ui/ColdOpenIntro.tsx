@@ -23,7 +23,7 @@ class TextParticle {
   colorWeight = 0;
   colorBlendRate = 0.01;
 
-  move() {
+  move(dt = 1) {
     let proximityMult = 1;
     const distance = Math.hypot(this.pos.x - this.target.x, this.pos.y - this.target.y);
     if (distance < this.closeEnoughTarget) {
@@ -50,19 +50,19 @@ class TextParticle {
       steer.y = (steer.y / steerMag) * this.maxForce;
     }
 
-    this.acc.x += steer.x;
-    this.acc.y += steer.y;
+    this.acc.x += steer.x * dt;
+    this.acc.y += steer.y * dt;
     this.vel.x += this.acc.x;
     this.vel.y += this.acc.y;
-    this.pos.x += this.vel.x;
-    this.pos.y += this.vel.y;
+    this.pos.x += this.vel.x * dt;
+    this.pos.y += this.vel.y * dt;
     this.acc.x = 0;
     this.acc.y = 0;
   }
 
-  draw(ctx: CanvasRenderingContext2D) {
+  draw(ctx: CanvasRenderingContext2D, dt = 1) {
     if (this.colorWeight < 1) {
-      this.colorWeight = Math.min(this.colorWeight + this.colorBlendRate, 1);
+      this.colorWeight = Math.min(this.colorWeight + this.colorBlendRate * dt, 1);
     }
     const r = Math.round(
       this.startColor.r + (this.targetColor.r - this.startColor.r) * this.colorWeight
@@ -124,30 +124,32 @@ export function ColdOpenIntro() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const particlesRef = useRef<TextParticle[]>([]);
-  const frameCountRef = useRef(0);
   const wordIndexRef = useRef(0);
   const completedRef = useRef(false);
+  const fadeTimeoutRef = useRef<number | null>(null);
 
   const finishIntro = useCallback(() => {
     if (completedRef.current) return;
     completedRef.current = true;
     setPhase("fading");
     document.body.style.overflow = "";
-    window.setTimeout(() => {
+    window.dispatchEvent(new Event("saranya:intro-fading"));
+    fadeTimeoutRef.current = window.setTimeout(() => {
       setPhase("done");
     }, 550);
   }, []);
 
   useEffect(() => {
-    if (phase === "done") return;
+    completedRef.current = false;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
       const reducedId = window.setTimeout(() => setReducedMotion(true), 0);
-      const timer = window.setTimeout(finishIntro, 1300);
+      const timer = window.setTimeout(finishIntro, 1400);
       return () => {
         window.clearTimeout(reducedId);
         window.clearTimeout(timer);
+        if (fadeTimeoutRef.current) window.clearTimeout(fadeTimeoutRef.current);
       };
     }
 
@@ -160,26 +162,34 @@ export function ColdOpenIntro() {
     };
     window.addEventListener("keydown", onKeyDown);
 
-    // Failsafe timer so the intro can never get stuck
-    const failsafeTimer = window.setTimeout(finishIntro, 4400);
+    // Failsafe timer well past the 3.8s full sequence so it can never get stuck
+    const failsafeTimer = window.setTimeout(finishIntro, 6500);
 
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
       window.clearTimeout(failsafeTimer);
+      if (fadeTimeoutRef.current) window.clearTimeout(fadeTimeoutRef.current);
     };
-  }, [finishIntro, phase]);
+  }, [finishIntro]);
 
   useEffect(() => {
-    if (phase === "done" || reducedMotion) return;
+    if (reducedMotion) return;
 
     const canvas = canvasRef.current;
     const container = containerRef.current;
     if (!canvas || !container) return;
 
+    particlesRef.current = [];
+    wordIndexRef.current = 0;
+
     let rafId = 0;
     let resizeTimeout: ReturnType<typeof setTimeout> | undefined;
-    const frameInterval = 85;
+    let startTime = performance.now();
+    let lastTime = startTime;
+
+    const WORD_HOLD_MS = 1650;
+    const TOTAL_SEQUENCE_MS = 3850;
 
     const nextWord = (word: string, targetCanvas: HTMLCanvasElement) => {
       const offscreen = document.createElement("canvas");
@@ -241,10 +251,10 @@ export function ColdOpenIntro() {
             );
             particle.pos.x = spawn.x;
             particle.pos.y = spawn.y;
-            particle.maxSpeed = Math.random() * 6 + 4.5;
-            particle.maxForce = particle.maxSpeed * 0.055;
+            particle.maxSpeed = Math.random() * 6.5 + 5.5;
+            particle.maxForce = particle.maxSpeed * 0.06;
             particle.particleSize = Math.random() * 6 + 6;
-            particle.colorBlendRate = Math.random() * 0.0275 + 0.005;
+            particle.colorBlendRate = Math.random() * 0.0275 + 0.008;
             particles.push(particle);
           }
 
@@ -278,9 +288,13 @@ export function ColdOpenIntro() {
       nextWord(INTRO_WORDS[wordIndexRef.current], canvas);
     };
 
-    const animate = () => {
+    const animate = (now: number) => {
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
+
+      const dt = Math.min(2.2, Math.max(0.4, (now - lastTime) / 16.6667));
+      lastTime = now;
+      const elapsed = now - startTime;
 
       ctx.fillStyle = "rgba(7, 20, 38, 0.18)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -288,8 +302,8 @@ export function ColdOpenIntro() {
       const particles = particlesRef.current;
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i];
-        p.move();
-        p.draw(ctx);
+        p.move(dt);
+        p.draw(ctx, dt);
         if (
           p.isKilled &&
           (p.pos.x < 0 || p.pos.x > canvas.width || p.pos.y < 0 || p.pos.y > canvas.height)
@@ -298,20 +312,23 @@ export function ColdOpenIntro() {
         }
       }
 
-      frameCountRef.current++;
-      if (frameCountRef.current % frameInterval === 0) {
-        if (wordIndexRef.current === INTRO_WORDS.length - 1) {
-          finishIntro();
-        } else {
-          wordIndexRef.current += 1;
-          nextWord(INTRO_WORDS[wordIndexRef.current], canvas);
-        }
+      if (wordIndexRef.current === 0 && elapsed >= WORD_HOLD_MS) {
+        wordIndexRef.current = 1;
+        nextWord(INTRO_WORDS[1], canvas);
+      } else if (
+        wordIndexRef.current === INTRO_WORDS.length - 1 &&
+        elapsed >= TOTAL_SEQUENCE_MS &&
+        !completedRef.current
+      ) {
+        finishIntro();
       }
 
       rafId = requestAnimationFrame(animate);
     };
 
     syncSize();
+    startTime = performance.now();
+    lastTime = startTime;
     rafId = requestAnimationFrame(animate);
 
     const onResize = () => {
@@ -325,7 +342,7 @@ export function ColdOpenIntro() {
       if (resizeTimeout) clearTimeout(resizeTimeout);
       window.removeEventListener("resize", onResize);
     };
-  }, [finishIntro, phase, reducedMotion]);
+  }, [finishIntro, reducedMotion]);
 
   if (phase === "done") return null;
 
