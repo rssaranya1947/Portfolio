@@ -1,0 +1,372 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+
+interface RGB {
+  r: number;
+  g: number;
+  b: number;
+}
+
+class TextParticle {
+  pos = { x: 0, y: 0 };
+  vel = { x: 0, y: 0 };
+  acc = { x: 0, y: 0 };
+  target = { x: 0, y: 0 };
+  closeEnoughTarget = 100;
+  maxSpeed = 1;
+  maxForce = 0.1;
+  particleSize = 10;
+  isKilled = false;
+  startColor: RGB = { r: 0, g: 0, b: 0 };
+  targetColor: RGB = { r: 0, g: 0, b: 0 };
+  colorWeight = 0;
+  colorBlendRate = 0.01;
+
+  move() {
+    let proximityMult = 1;
+    const distance = Math.hypot(this.pos.x - this.target.x, this.pos.y - this.target.y);
+    if (distance < this.closeEnoughTarget) {
+      proximityMult = distance / this.closeEnoughTarget;
+    }
+
+    const toTarget = {
+      x: this.target.x - this.pos.x,
+      y: this.target.y - this.pos.y,
+    };
+    const mag = Math.hypot(toTarget.x, toTarget.y);
+    if (mag > 0) {
+      toTarget.x = (toTarget.x / mag) * this.maxSpeed * proximityMult;
+      toTarget.y = (toTarget.y / mag) * this.maxSpeed * proximityMult;
+    }
+
+    const steer = {
+      x: toTarget.x - this.vel.x,
+      y: toTarget.y - this.vel.y,
+    };
+    const steerMag = Math.hypot(steer.x, steer.y);
+    if (steerMag > 0) {
+      steer.x = (steer.x / steerMag) * this.maxForce;
+      steer.y = (steer.y / steerMag) * this.maxForce;
+    }
+
+    this.acc.x += steer.x;
+    this.acc.y += steer.y;
+    this.vel.x += this.acc.x;
+    this.vel.y += this.acc.y;
+    this.pos.x += this.vel.x;
+    this.pos.y += this.vel.y;
+    this.acc.x = 0;
+    this.acc.y = 0;
+  }
+
+  draw(ctx: CanvasRenderingContext2D) {
+    if (this.colorWeight < 1) {
+      this.colorWeight = Math.min(this.colorWeight + this.colorBlendRate, 1);
+    }
+    const r = Math.round(
+      this.startColor.r + (this.targetColor.r - this.startColor.r) * this.colorWeight
+    );
+    const g = Math.round(
+      this.startColor.g + (this.targetColor.g - this.startColor.g) * this.colorWeight
+    );
+    const b = Math.round(
+      this.startColor.b + (this.targetColor.b - this.startColor.b) * this.colorWeight
+    );
+    ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
+    ctx.fillRect(this.pos.x, this.pos.y, 2, 2);
+  }
+
+  kill(width: number, height: number) {
+    if (!this.isKilled) {
+      const pos = generateRandomEdgePos(width / 2, height / 2, (width + height) / 2, width, height);
+      this.target.x = pos.x;
+      this.target.y = pos.y;
+      this.startColor = {
+        r: this.startColor.r + (this.targetColor.r - this.startColor.r) * this.colorWeight,
+        g: this.startColor.g + (this.targetColor.g - this.startColor.g) * this.colorWeight,
+        b: this.startColor.b + (this.targetColor.b - this.startColor.b) * this.colorWeight,
+      };
+      this.targetColor = { r: 0, g: 0, b: 0 };
+      this.colorWeight = 0;
+      this.isKilled = true;
+    }
+  }
+}
+
+function generateRandomEdgePos(
+  cx: number,
+  cy: number,
+  mag: number,
+  width: number,
+  height: number
+) {
+  const dir = { x: Math.random() * width - cx, y: Math.random() * height - cy };
+  const len = Math.hypot(dir.x, dir.y);
+  if (len > 0) {
+    dir.x = (dir.x / len) * mag;
+    dir.y = (dir.y / len) * mag;
+  }
+  return { x: cx + dir.x, y: cy + dir.y };
+}
+
+const INTRO_WORDS = ["WELCOME TO", "SARANYA'S PORTFOLIO"];
+const PALETTE: RGB[] = [
+  { r: 45, g: 212, b: 191 },
+  { r: 16, g: 185, b: 129 },
+  { r: 255, g: 255, b: 255 },
+];
+
+export function ColdOpenIntro() {
+  const [phase, setPhase] = useState<"active" | "fading" | "done">("active");
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const particlesRef = useRef<TextParticle[]>([]);
+  const frameCountRef = useRef(0);
+  const wordIndexRef = useRef(0);
+  const completedRef = useRef(false);
+
+  const finishIntro = useCallback(() => {
+    if (completedRef.current) return;
+    completedRef.current = true;
+    setPhase("fading");
+    document.body.style.overflow = "";
+    window.setTimeout(() => {
+      setPhase("done");
+    }, 550);
+  }, []);
+
+  useEffect(() => {
+    if (phase === "done") return;
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      const reducedId = window.setTimeout(() => setReducedMotion(true), 0);
+      const timer = window.setTimeout(finishIntro, 1300);
+      return () => {
+        window.clearTimeout(reducedId);
+        window.clearTimeout(timer);
+      };
+    }
+
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!["Tab", "Shift", "Control", "Alt", "Meta"].includes(e.key)) {
+        finishIntro();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    // Failsafe timer so the intro can never get stuck
+    const failsafeTimer = window.setTimeout(finishIntro, 4400);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+      window.clearTimeout(failsafeTimer);
+    };
+  }, [finishIntro, phase]);
+
+  useEffect(() => {
+    if (phase === "done" || reducedMotion) return;
+
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
+    let rafId = 0;
+    let resizeTimeout: ReturnType<typeof setTimeout> | undefined;
+    const frameInterval = 85;
+
+    const nextWord = (word: string, targetCanvas: HTMLCanvasElement) => {
+      const offscreen = document.createElement("canvas");
+      offscreen.width = targetCanvas.width;
+      offscreen.height = targetCanvas.height;
+      const offCtx = offscreen.getContext("2d");
+      if (!offCtx) return;
+
+      let fontSize = Math.floor(targetCanvas.height * 0.18);
+      offCtx.font = `900 ${fontSize}px Inter, Arial, sans-serif`;
+      while (offCtx.measureText(word).width > targetCanvas.width * 0.86 && fontSize > 14) {
+        fontSize -= 2;
+        offCtx.font = `900 ${fontSize}px Inter, Arial, sans-serif`;
+      }
+
+      offCtx.fillStyle = "white";
+      offCtx.font = `900 ${fontSize}px Inter, Arial, sans-serif`;
+      offCtx.textAlign = "center";
+      offCtx.textBaseline = "middle";
+      offCtx.fillText(word, targetCanvas.width / 2, targetCanvas.height / 2);
+
+      const data = offCtx.getImageData(0, 0, targetCanvas.width, targetCanvas.height).data;
+      const color = PALETTE[wordIndexRef.current % PALETTE.length];
+      const particles = particlesRef.current;
+      let pIdx = 0;
+
+      const step = Math.max(
+        5,
+        Math.round(6 * Math.sqrt((targetCanvas.width * targetCanvas.height) / 500000))
+      );
+      const indices: number[] = [];
+      for (let i = 0; i < data.length; i += 4 * step) {
+        indices.push(i);
+      }
+
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+
+      for (const pixelIndex of indices) {
+        if (data[pixelIndex + 3] > 0) {
+          const x = (pixelIndex / 4) % targetCanvas.width;
+          const y = Math.floor(pixelIndex / 4 / targetCanvas.width);
+          let particle: TextParticle;
+
+          if (pIdx < particles.length) {
+            particle = particles[pIdx];
+            particle.isKilled = false;
+            pIdx++;
+          } else {
+            particle = new TextParticle();
+            const spawn = generateRandomEdgePos(
+              targetCanvas.width / 2,
+              targetCanvas.height / 2,
+              (targetCanvas.width + targetCanvas.height) / 2,
+              targetCanvas.width,
+              targetCanvas.height
+            );
+            particle.pos.x = spawn.x;
+            particle.pos.y = spawn.y;
+            particle.maxSpeed = Math.random() * 6 + 4.5;
+            particle.maxForce = particle.maxSpeed * 0.055;
+            particle.particleSize = Math.random() * 6 + 6;
+            particle.colorBlendRate = Math.random() * 0.0275 + 0.005;
+            particles.push(particle);
+          }
+
+          particle.startColor = {
+            r:
+              particle.startColor.r +
+              (particle.targetColor.r - particle.startColor.r) * particle.colorWeight,
+            g:
+              particle.startColor.g +
+              (particle.targetColor.g - particle.startColor.g) * particle.colorWeight,
+            b:
+              particle.startColor.b +
+              (particle.targetColor.b - particle.startColor.b) * particle.colorWeight,
+          };
+          particle.targetColor = color;
+          particle.colorWeight = 0;
+          particle.target.x = x;
+          particle.target.y = y;
+        }
+      }
+
+      for (let i = pIdx; i < particles.length; i++) {
+        particles[i].kill(targetCanvas.width, targetCanvas.height);
+      }
+    };
+
+    const syncSize = () => {
+      const rect = container.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width));
+      canvas.height = Math.max(1, Math.floor(rect.height));
+      nextWord(INTRO_WORDS[wordIndexRef.current], canvas);
+    };
+
+    const animate = () => {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      ctx.fillStyle = "rgba(3, 0, 20, 0.16)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const particles = particlesRef.current;
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.move();
+        p.draw(ctx);
+        if (
+          p.isKilled &&
+          (p.pos.x < 0 || p.pos.x > canvas.width || p.pos.y < 0 || p.pos.y > canvas.height)
+        ) {
+          particles.splice(i, 1);
+        }
+      }
+
+      frameCountRef.current++;
+      if (frameCountRef.current % frameInterval === 0) {
+        if (wordIndexRef.current === INTRO_WORDS.length - 1) {
+          finishIntro();
+        } else {
+          wordIndexRef.current += 1;
+          nextWord(INTRO_WORDS[wordIndexRef.current], canvas);
+        }
+      }
+
+      rafId = requestAnimationFrame(animate);
+    };
+
+    syncSize();
+    rafId = requestAnimationFrame(animate);
+
+    const onResize = () => {
+      if (resizeTimeout) clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(syncSize, 150);
+    };
+    window.addEventListener("resize", onResize);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      if (resizeTimeout) clearTimeout(resizeTimeout);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [finishIntro, phase, reducedMotion]);
+
+  if (phase === "done") return null;
+
+  return (
+    <div
+      onClick={finishIntro}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " " || e.key === "Escape") finishIntro();
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label="Skip intro"
+      className={`fixed inset-0 z-[100] cursor-pointer bg-[#030014] transition-opacity duration-500 ease-out ${
+        phase === "fading" ? "pointer-events-none opacity-0" : "opacity-100"
+      }`}
+    >
+      <div ref={containerRef} className="relative h-full w-full">
+        {reducedMotion ? (
+          <div className="flex h-full flex-col items-center justify-center px-6 text-center">
+            <p className="text-xs font-black uppercase tracking-[0.35em] text-emerald-400">
+              WELCOME TO
+            </p>
+            <h2 className="mt-3 text-3xl font-black uppercase tracking-tight text-white sm:text-5xl">
+              SARANYA&apos;S PORTFOLIO
+            </h2>
+          </div>
+        ) : (
+          <canvas ref={canvasRef} className="block h-full w-full" />
+        )}
+      </div>
+
+      {/* Responsive subtle subtitle + skip cue */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-14 flex flex-col items-center gap-1.5 px-4 text-center">
+        <span className="text-[10px] font-black uppercase tracking-[0.32em] text-emerald-400/80">
+          Aspiring Java Software Engineer · Computer Science and Engineering
+        </span>
+      </div>
+
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">
+        Click anywhere to skip
+      </div>
+    </div>
+  );
+}
