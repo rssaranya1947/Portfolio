@@ -13,7 +13,7 @@ class TextParticle {
   vel = { x: 0, y: 0 };
   acc = { x: 0, y: 0 };
   target = { x: 0, y: 0 };
-  closeEnoughTarget = 85;
+  closeEnoughTarget = 100;
   maxSpeed = 1;
   maxForce = 0.1;
   particleSize = 10;
@@ -21,7 +21,7 @@ class TextParticle {
   startColor: RGB = { r: 0, g: 0, b: 0 };
   targetColor: RGB = { r: 0, g: 0, b: 0 };
   colorWeight = 0;
-  colorBlendRate = 0.02;
+  colorBlendRate = 0.01;
 
   move(dt = 1) {
     let proximityMult = 1;
@@ -74,7 +74,7 @@ class TextParticle {
       this.startColor.b + (this.targetColor.b - this.startColor.b) * this.colorWeight
     );
     ctx.fillStyle = `rgb(${r}, ${g}, ${b})`;
-    ctx.fillRect(this.pos.x, this.pos.y, 2.2, 2.2);
+    ctx.fillRect(this.pos.x, this.pos.y, 2, 2);
   }
 
   kill(width: number, height: number) {
@@ -162,8 +162,8 @@ export function ColdOpenIntro() {
     };
     window.addEventListener("keydown", onKeyDown);
 
-    // Failsafe timer well past the ~2.2s sequence so it can never get stuck
-    const failsafeTimer = window.setTimeout(finishIntro, 4200);
+    // Failsafe timer well past the 3.8s full sequence so it can never get stuck
+    const failsafeTimer = window.setTimeout(finishIntro, 6500);
 
     return () => {
       document.body.style.overflow = "";
@@ -187,26 +187,9 @@ export function ColdOpenIntro() {
     let resizeTimeout: ReturnType<typeof setTimeout> | undefined;
     let startTime = performance.now();
     let lastTime = startTime;
-    let currentFontSize = 72;
 
-    // Fast 1-second title reveal:
-    // 0 -> 450ms: "WELCOME TO" snaps cleanly
-    // 450ms -> 950ms: Morphs swiftly into "SARANYA'S PORTFOLIO" + crisp text reveal completes by ~1.0s
-    // 950ms -> 2150ms: Holds the crisp, readable title briefly before smoothly fading into homepage
-    const WORD_HOLD_MS = 450;
-    const TITLE_CRISP_START_MS = 600;
-    const TITLE_CRISP_END_MS = 950;
-    const TOTAL_SEQUENCE_MS = 2150;
-
-    const fitFontSize = (ctx: CanvasRenderingContext2D, word: string, w: number, h: number) => {
-      let fontSize = Math.floor(h * 0.18);
-      ctx.font = `900 ${fontSize}px Inter, Arial, sans-serif`;
-      while (ctx.measureText(word).width > w * 0.86 && fontSize > 14) {
-        fontSize -= 2;
-        ctx.font = `900 ${fontSize}px Inter, Arial, sans-serif`;
-      }
-      return fontSize;
-    };
+    const WORD_HOLD_MS = 1650;
+    const TOTAL_SEQUENCE_MS = 3850;
 
     const nextWord = (word: string, targetCanvas: HTMLCanvasElement) => {
       const offscreen = document.createElement("canvas");
@@ -215,8 +198,12 @@ export function ColdOpenIntro() {
       const offCtx = offscreen.getContext("2d");
       if (!offCtx) return;
 
-      const fontSize = fitFontSize(offCtx, word, targetCanvas.width, targetCanvas.height);
-      currentFontSize = fontSize;
+      let fontSize = Math.floor(targetCanvas.height * 0.18);
+      offCtx.font = `900 ${fontSize}px Inter, Arial, sans-serif`;
+      while (offCtx.measureText(word).width > targetCanvas.width * 0.86 && fontSize > 14) {
+        fontSize -= 2;
+        offCtx.font = `900 ${fontSize}px Inter, Arial, sans-serif`;
+      }
 
       offCtx.fillStyle = "white";
       offCtx.font = `900 ${fontSize}px Inter, Arial, sans-serif`;
@@ -230,8 +217,8 @@ export function ColdOpenIntro() {
       let pIdx = 0;
 
       const step = Math.max(
-        4,
-        Math.round(5 * Math.sqrt((targetCanvas.width * targetCanvas.height) / 500000))
+        5,
+        Math.round(6 * Math.sqrt((targetCanvas.width * targetCanvas.height) / 500000))
       );
       const indices: number[] = [];
       for (let i = 0; i < data.length; i += 4 * step) {
@@ -264,10 +251,10 @@ export function ColdOpenIntro() {
             );
             particle.pos.x = spawn.x;
             particle.pos.y = spawn.y;
-            particle.maxSpeed = Math.random() * 11 + 14;
-            particle.maxForce = particle.maxSpeed * 0.14;
-            particle.particleSize = Math.random() * 5 + 5;
-            particle.colorBlendRate = Math.random() * 0.05 + 0.025;
+            particle.maxSpeed = Math.random() * 6.5 + 5.5;
+            particle.maxForce = particle.maxSpeed * 0.06;
+            particle.particleSize = Math.random() * 6 + 6;
+            particle.colorBlendRate = Math.random() * 0.0275 + 0.008;
             particles.push(particle);
           }
 
@@ -309,7 +296,7 @@ export function ColdOpenIntro() {
       lastTime = now;
       const elapsed = now - startTime;
 
-      ctx.fillStyle = "rgba(7, 20, 38, 0.28)";
+      ctx.fillStyle = "rgba(7, 20, 38, 0.18)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       const particles = particlesRef.current;
@@ -328,31 +315,7 @@ export function ColdOpenIntro() {
       if (wordIndexRef.current === 0 && elapsed >= WORD_HOLD_MS) {
         wordIndexRef.current = 1;
         nextWord(INTRO_WORDS[1], canvas);
-      }
-
-      // Smoothly bring the complete "SARANYA'S PORTFOLIO" title to crisp, instant readability by ~950ms
-      if (wordIndexRef.current === 1 && elapsed >= TITLE_CRISP_START_MS) {
-        const t = Math.min(
-          1,
-          (elapsed - TITLE_CRISP_START_MS) / (TITLE_CRISP_END_MS - TITLE_CRISP_START_MS)
-        );
-        const eased = 1 - Math.pow(1 - t, 3);
-        const scale = 0.985 + 0.015 * eased;
-
-        ctx.save();
-        ctx.translate(canvas.width / 2, canvas.height / 2);
-        ctx.scale(scale, scale);
-        ctx.font = `900 ${currentFontSize}px Inter, Arial, sans-serif`;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.shadowColor = "rgba(56, 189, 248, 0.35)";
-        ctx.shadowBlur = 18 * eased;
-        ctx.fillStyle = `rgba(248, 250, 252, ${0.96 * eased})`;
-        ctx.fillText(INTRO_WORDS[1], 0, 0);
-        ctx.restore();
-      }
-
-      if (
+      } else if (
         wordIndexRef.current === INTRO_WORDS.length - 1 &&
         elapsed >= TOTAL_SEQUENCE_MS &&
         !completedRef.current
