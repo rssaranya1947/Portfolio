@@ -30,6 +30,7 @@ function renderSkillIcon(iconKey: string) {
       return <Coffee className="h-5 w-5" />;
     case "python":
       return <Code2 className="h-5 w-5" />;
+    case "c":
     case "cpp":
       return <Braces className="h-5 w-5" />;
     case "mysql":
@@ -69,7 +70,7 @@ export function ReferenceSkillsAndServices() {
             Technical Skills
           </h2>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-3">
             {SKILL_GROUPS.map((group) => (
               <div
                 key={group.title}

@@ -162,12 +162,8 @@ export function ReferenceAvailabilityAndCerts() {
           </div>
 
           <p className="mx-auto mb-10 max-w-3xl text-center text-neutral-600 dark:text-gray-300">
-            Verified innovation achievements and training completed by {SARANYA_PROFILE.fullName},
-            with editable slots to attach certificate files in{" "}
-            <span className="font-semibold text-neutral-900 dark:text-white">
-              /public/certificates
-            </span>
-            .
+            Certifications, active learning, and competition achievements from{" "}
+            {SARANYA_PROFILE.fullName}&apos;s resume.
           </p>
 
           <div className="grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">

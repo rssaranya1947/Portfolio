@@ -72,13 +72,13 @@ export function ReferenceHeroBento({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[9px] font-black uppercase tracking-[0.22em] text-emerald-500 dark:text-emerald-400">
-                  4th Place · Pan-India Innovation Challenge
+                  4th Place · Solve for Society
                 </span>
                 <span className="block truncate text-sm font-black">
-                  Amazon Future Engineers
+                  National-Level Ideathon
                 </span>
                 <span className="block truncate text-[11px] font-semibold text-neutral-500 dark:text-gray-400">
-                  Exoskeleton / Flood-Relief Rover · Social Media Superstar
+                  Exoskeleton Project · Social Media Superstar
                 </span>
               </span>
               <ArrowUpRight className="h-4 w-4 shrink-0 text-neutral-400" />
@@ -166,9 +166,9 @@ export function ReferenceHeroBento({
             <span className="mb-auto flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-500 dark:text-emerald-400">
               <Code2 className="h-4 w-4" />
             </span>
-            <span className="block text-3xl font-black leading-none">14</span>
+            <span className="block text-3xl font-black leading-none">8</span>
             <span className="mt-1.5 block text-[10px] font-black uppercase tracking-[0.22em] text-neutral-500 dark:text-gray-400">
-              Skills &amp; Tools
+              Skills
             </span>
           </button>
 
