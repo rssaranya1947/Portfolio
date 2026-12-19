@@ -25,7 +25,7 @@ export function FloatingAiOrb({
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      text: `Hi! I'm ${SARANYA_PROFILE.fullName}'s portfolio assistant. Ask about her background in ${SARANYA_PROFILE.department}, Java & MySQL skills, projects, or achievements.`,
+      text: `Hi! I'm ${SARANYA_PROFILE.fullName}'s portfolio assistant. Ask about her ${SARANYA_PROFILE.department} studies at ${SARANYA_PROFILE.college}, Java & MySQL skills, projects, or achievements.`,
     },
   ]);
 

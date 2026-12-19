@@ -18,7 +18,7 @@ export default function ContactPage() {
         <div className="mt-8 rounded-[2.5rem] border border-black/10 bg-white/80 p-10 text-center backdrop-blur-xl dark:border-white/10 dark:bg-[#161616]/70">
           <h1 className="text-3xl font-black uppercase sm:text-4xl">Let&apos;s Work Together</h1>
           <p className="mx-auto mt-4 max-w-xl text-sm text-neutral-600 dark:text-gray-300">
-            {SARANYA_PROFILE.fullName} — {SARANYA_PROFILE.professionalTitle} ({SARANYA_PROFILE.department}).
+            {SARANYA_PROFILE.fullName} — {SARANYA_PROFILE.professionalTitle} ({SARANYA_PROFILE.department}, {SARANYA_PROFILE.college}).
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <a

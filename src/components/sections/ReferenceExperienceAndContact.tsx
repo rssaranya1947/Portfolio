@@ -11,7 +11,7 @@ export function ReferenceExperienceAndContact() {
       <section id="experience" className="py-9 sm:py-20">
         <div className="mx-auto max-w-7xl rounded-[2rem] border border-black/10 bg-white/80 p-4 text-neutral-900 backdrop-blur-xl dark:border-white/5 dark:bg-[#161616]/60 dark:text-white sm:rounded-[2.5rem] sm:p-10">
           <h2 className="mb-8 text-2xl font-black uppercase tracking-wide sm:text-3xl md:mb-12 md:text-4xl">
-            Achievements &amp; Training
+            Education &amp; Achievements
           </h2>
 
           <div className="space-y-8">

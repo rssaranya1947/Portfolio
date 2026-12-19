@@ -77,8 +77,9 @@ export const SARANYA_PROFILE = {
   initials: "SR",
   professionalTitle: "Aspiring Java Software Engineer",
   department: "Computer Science and Engineering",
-  locationTitle: "Computer Science & Engineering",
-  locationSubtitle: "Aspiring Java Software Engineer",
+  college: "J.J. College of Engineering and Technology",
+  locationTitle: "J.J. College of Engineering and Technology",
+  locationSubtitle: "Computer Science and Engineering",
   quote: "“Learn through practice. Build solutions that matter.”",
   craftSummary:
     "I am a Computer Science and Engineering student passionate about Java programming, software development, and emerging technologies. I enjoy learning through practical implementation, exploring new technologies, and building projects that solve real-world problems. I am continuously improving my technical skills and looking for opportunities to gain practical industry experience.",
@@ -434,6 +435,14 @@ export const CERTIFICATES_LIST: CertificateItem[] = [
 
 export const EXPERIENCE_LIST: ExperienceItem[] = [
   {
+    title: "B.E. Computer Science and Engineering",
+    organization: "J.J. College of Engineering and Technology",
+    period: "Undergraduate",
+    bullets: [
+      "Computer Science and Engineering student building practical foundations in Java, OOP, Data Structures, and basic SQL/MySQL",
+    ],
+  },
+  {
     title: "National-Level Ideathon “Solve for Society” — 4th Place",
     organization: "Innovation Achievement",
     period: "Achievement",
@@ -471,8 +480,8 @@ export const ASSISTANT_QUICK_PROMPTS = [
 
 export function replyAsSaranyaAssistant(question: string): string {
   const q = question.toLowerCase();
-  if (q.includes("about") || q.includes("saranya") || q.includes("department") || q.includes("intro")) {
-    return SARANYA_PROFILE.craftSummary;
+  if (q.includes("about") || q.includes("saranya") || q.includes("department") || q.includes("college") || q.includes("intro")) {
+    return `${SARANYA_PROFILE.craftSummary} She is studying Computer Science and Engineering at ${SARANYA_PROFILE.college}.`;
   }
   if (q.includes("skill") || q.includes("java") || q.includes("tool") || q.includes("tech")) {
     return "Saranya's technical skills include Programming Languages (Java beginner: Core Java & OOP fundamentals, C++ beginner, C basic), Database (SQL/MySQL very basic: simple queries, primary/foreign keys, JOIN concepts), Web (HTML basic), and Data Structures & Algorithms (basic understanding of arrays, stacks, queues, linked lists, trees, graphs, searching and sorting).";
@@ -486,5 +495,5 @@ export function replyAsSaranyaAssistant(question: string): string {
   if (q.includes("contact") || q.includes("email") || q.includes("github") || q.includes("linkedin")) {
     return "You can reach Saranya at rssaranya1947@gmail.com, view her GitHub (github.com/rssaranya1947), or connect on LinkedIn.";
   }
-  return "Hi! I'm Saranya R S's portfolio assistant. Ask about her background in Computer Science and Engineering, her Java & MySQL skills, her five projects, or her Amazon Future Engineers achievements.";
+  return `Hi! I'm Saranya R S's portfolio assistant. Ask about her Computer Science and Engineering studies at ${SARANYA_PROFILE.college}, her Java & MySQL skills, her five projects, or her achievements.`;
 }

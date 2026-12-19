@@ -130,8 +130,8 @@ export function ReferenceHeroBento({
             <span className="mb-1 flex items-center gap-1.5 text-[9px] font-black uppercase tracking-[0.22em] text-emerald-500 dark:text-emerald-400">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" /> CSE
             </span>
-            <span className="block text-sm font-black leading-tight">
-              Computer Science &amp; Engineering
+            <span className="block text-xs font-black leading-tight">
+              {SARANYA_PROFILE.college}
             </span>
           </button>
 
@@ -432,10 +432,10 @@ export function ReferenceHeroBento({
             <div className="mb-3 flex items-center gap-2 sm:mb-5 sm:gap-3">
               <MapPin className="h-[18px] w-[18px] shrink-0 text-emerald-500 dark:text-emerald-400" />
               <span className="text-[9px] uppercase tracking-[0.25em] text-neutral-500 dark:text-gray-400 sm:text-[10px] sm:tracking-[0.35em]">
-                Department
+                College
               </span>
             </div>
-            <h3 className="mb-2 text-lg font-black uppercase leading-[1.08] tracking-tight md:mb-3 md:text-2xl">
+            <h3 className="mb-2 text-base font-black uppercase leading-[1.12] tracking-tight md:mb-3 md:text-xl">
               {SARANYA_PROFILE.locationTitle}
             </h3>
             <p className="text-[9px] font-semibold uppercase tracking-[0.15em] text-neutral-500 dark:text-gray-400 md:text-[12px] md:tracking-[0.2em]">
@@ -489,6 +489,9 @@ function DepartmentVisualPlaceholder() {
         </div>
         <div className="text-xs font-medium leading-relaxed text-gray-300">
           {SARANYA_PROFILE.department}
+        </div>
+        <div className="text-[11px] font-semibold text-emerald-300/90">
+          {SARANYA_PROFILE.college}
         </div>
       </div>
 

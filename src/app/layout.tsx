@@ -20,11 +20,12 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Saranya R S | Aspiring Java Software Engineer",
   description:
-    "Portfolio of Saranya R S — Aspiring Java Software Engineer in Computer Science and Engineering, passionate about Java programming, software development, and emerging technologies.",
+    "Portfolio of Saranya R S — Aspiring Java Software Engineer in Computer Science and Engineering at J.J. College of Engineering and Technology.",
   keywords: [
     "Saranya R S",
     "Aspiring Java Software Engineer",
     "Computer Science and Engineering",
+    "J.J. College of Engineering and Technology",
     "Java",
     "Portfolio",
   ],
