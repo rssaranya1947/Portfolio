@@ -4,7 +4,7 @@ import { FEATURED_PROJECTS, SARANYA_PROFILE } from "@/data/portfolio";
 
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen bg-[#fafafa] px-4 py-16 text-neutral-900 dark:bg-[#0a0a0a] dark:text-white sm:px-6">
+    <div className="min-h-screen bg-transparent px-4 py-16 text-neutral-900 dark:text-white sm:px-6">
       <div className="mx-auto max-w-6xl">
         <Link
           href="/#projects"

@@ -100,7 +100,7 @@ export function ReferenceExperienceAndContact() {
       </section>
 
       {/* Reference Footer */}
-      <footer className="relative z-10 border-t border-black/10 bg-[#fafafa] px-6 py-16 text-center dark:border-white/5 dark:bg-[#0a0a0a]">
+      <footer className="relative z-10 border-t border-black/10 bg-[#fafafa]/70 px-6 py-16 text-center backdrop-blur-md dark:border-white/5 dark:bg-[#0a0a0a]/60">
         <div className="text-xs font-black uppercase tracking-[0.2em] text-neutral-500 dark:text-gray-500">
           © 2026 {SARANYA_PROFILE.fullName}
         </div>

@@ -5,7 +5,7 @@ import { ResumeButton } from "@/components/ui/ResumeButton";
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-[#fafafa] px-4 py-16 text-neutral-900 dark:bg-[#0a0a0a] dark:text-white sm:px-6">
+    <div className="min-h-screen bg-transparent px-4 py-16 text-neutral-900 dark:text-white sm:px-6">
       <div className="mx-auto max-w-3xl">
         <Link
           href="/#contact"
